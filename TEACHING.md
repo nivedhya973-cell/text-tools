@@ -125,3 +125,5 @@ CHECKPOINT 5: DISCUSS AND RECORD YOUR FINDINGS
 3. Did B follow its own requested bullet-point format?
 4. Was there a regression (something B did worse than A)?
 5. KEEP, REVISE, or REJECT B? Explain using evidence.
+
+hi
