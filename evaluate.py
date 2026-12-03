@@ -1,7 +1,7 @@
 """Week 13 Student Starter: Prompt A/B Improvement.
 
 Run from the repository root:
-    python weeks/week13_prompt_ab/evaluate.py
+    python evaluate.py
 
 Before running: use your existing Week 10-12 environment and Gemini .env setup.
 """
@@ -30,9 +30,9 @@ BASELINE = "Summarize this text:\n\n{source}"
 # STUDENT TASK 3: Complete the accuracy rule after "Do not".
 # Keep {source} exactly as written: Python inserts each test text.
 
-IMPROVED = """Summarize only the SOURCE for AUDIENCE.
-Return exactly THREE concise bullet points.
-Do not ____________________.
+IMPROVED = """Summarize only the SOURCE for anyone to read easily.
+Return exactly 3 concise bullet points.
+Do not invent information not in the source.
 
 SOURCE:
 {source}"""

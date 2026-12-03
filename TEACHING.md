@@ -1,22 +1,127 @@
-The school science fair will take place on Friday, April 17. Students from grades 9 through 12 are invited to participate. Projects must be registered by April 10. The fair will begin at 3 PM in the school gymnasium. Students may work individually or in teams of up to three. Winners will receive certificates and prizes. 
+Prompt A:
 
-3 bullets
+Summarize this text in 3 bullets:
 
-Nivedhya:
-- Science fair on April 17 at 3 PM for grades 9-12 
-- Projects need to be registered by April 10
-- Participants can work in groups of up to three for certificates and prizes
+{source}
 
-Aryan:
-- The school science fair will take place on Friday. 
-- 9th-12th graders can participate. 
-- Students may work alone of in groups of 3
+baseline
 
-Gemini:
-Your Five-Bullet Summary
-The school science fair is scheduled for Friday, April 17, starting at 3 PM in the gymnasium.
-Participation is open to students in grades 9 through 12.
-All project registrations must be submitted by April 10.
-Students have the option to work individually or in teams of up to three people.
-Winners of the science fair will be awarded certificates and prizes.
-Limitation: This summary does not include specific details regarding project requirements, judging criteria, or the types of prizes being offered.
+
+
+Prompt B:
+
+Summarize only the source for a ninth-grade reader.
+
+Return exactly three bullet points.
+
+Each bullet must state one central claim.
+
+Do not introduce facts absent from the source.
+
+SOURCE:
+{source}
+
+
+Test set:
+5 documents
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Which prompt do you think will produce a better summary?
+
+
+
+CASES = [
+    {"name": "Water cycle", "source": "Evaporation turns liquid water into water vapor. Condensation forms clouds.", "required_terms": ["evaporation", "condensation"]},
+    {"name": "Short input", "source": "Plants need light to grow.", "required_terms": ["plants", "light"]},
+    {"name": "Two claims", "source": "Mars is a rocky planet. Mars has two small moons.", "required_terms": ["rocky", "moons"]},
+    {"name": "Numbers", "source": "The experiment used 20 plants over 14 days.", "required_terms": ["20", "14"]},
+    {"name": "Uncertainty", "source": "Scientists observed a change, but the cause is not yet known.", "required_terms": ["cause", "not yet known"]},
+]
+
+
+
+============================================================
+TEST CASE: Water cycle
+SOURCE: Evaporation turns liquid water into water vapor. Condensation forms clouds.
+
+PROMPT A (baseline) | required terms found: 2/2
+Water vapor is created through evaporation and then forms clouds via condensation.
+
+PROMPT B (improved) | required terms found: 2/2
+* Liquid water transforms into vapor through evaporation.
+* Clouds are created by the process of condensation.
+
+============================================================
+TEST CASE: Short input
+SOURCE: Plants need light to grow.
+
+PROMPT A (baseline) | required terms found: 2/2
+Plants require light for growth.
+
+PROMPT B (improved) | required terms found: 2/2
+* Plants require light.
+* Light is necessary for growth.
+* Growth depends on light exposure.
+
+============================================================
+TEST CASE: Two claims
+SOURCE: Mars is a rocky planet. Mars has two small moons.
+
+PROMPT A (baseline) | required terms found: 2/2
+Mars is a rocky planet with two small moons.
+
+PROMPT B (improved) | required terms found: 2/2
+* Mars is a rocky planet.
+* It has two moons.
+* The moons are small.
+
+============================================================
+TEST CASE: Numbers
+SOURCE: The experiment used 20 plants over 14 days.
+
+PROMPT A (baseline) | required terms found: 1/2
+A two-week study was conducted using 20 plants.
+
+PROMPT B (improved) | required terms found: 2/2
+* The study involved 20 plants.
+* The duration of the experiment was 14 days.
+* The data is limited to these specific parameters.
+
+============================================================
+TEST CASE: Uncertainty
+SOURCE: Scientists observed a change, but the cause is not yet known.
+
+PROMPT A (baseline) | required terms found: 1/2
+The cause of a recent scientific observation remains unknown.
+
+PROMPT B (improved) | required terms found: 1/2
+* Scientists have observed a change.
+* The cause of this change remains unknown.
+* Researchers are currently investigating the phenomenon.
+
+============================================================
+KEYWORD COVERAGE SUMMARY (NOT AN ACCURACY GRADE)
+Water cycle     A: 2/2    B: 2/2
+Short input     A: 2/2    B: 2/2
+Two claims      A: 2/2    B: 2/2
+Numbers         A: 1/2    B: 2/2
+Uncertainty     A: 1/2    B: 1/2
+
+CHECKPOINT 5: DISCUSS AND RECORD YOUR FINDINGS
+1. Did B preserve the main facts better than A?
+2. Did either output invent, reverse, or omit an important claim?
+3. Did B follow its own requested bullet-point format?
+4. Was there a regression (something B did worse than A)?
+5. KEEP, REVISE, or REJECT B? Explain using evidence.
